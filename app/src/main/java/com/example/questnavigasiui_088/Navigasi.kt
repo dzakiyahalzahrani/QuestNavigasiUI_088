@@ -8,6 +8,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.questnavigasiui_088.view.FormIsian
+import com.example.questnavigasiui_088.view.TampilData
 
 enum class Navigasi {
     Formulirku,
@@ -28,14 +30,14 @@ fun DataApp(
             composable(route = Navigasi.Formulirku.name){
                 FormIsian (
                     //pilihanJK = JenisK.map { id -> konteks.resources.getString}
-                    OnsubmitBtnClick = {
+                    OnSubmitBtnClick = {
                         navController.navigate(Navigasi.Detail.name)
                     }
                 )
             }
             composable(route = Navigasi.Detail.name){
                 TampilData(
-                    onBackBtnClick = {
+                    onBackClick = {
                         cancelAndBackToFormulirku(navController)
                     }
                 )
@@ -43,6 +45,8 @@ fun DataApp(
         }
     }
 }
+
+
 private fun cancelAndBackToFormulirku(
     navController:NavHostController
 ){
